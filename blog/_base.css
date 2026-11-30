@@ -88,3 +88,31 @@ footer p{font-size:13.5px;color:var(--suave)}
 .mnav-painel .mnav-cta{margin-top:6px;background:#1FC28A;text-align:center;font-weight:700;border-radius:999px}
 @media (max-width:860px){.bnav .blink{display:none}.mnav{display:block}.bnav{gap:12px}}
 @media (max-width:640px){.bnav .btn{display:none}}
+.resumo{background:#fff;border:1px solid var(--linha);border-radius:14px;padding:18px 22px 16px;margin:0 0 34px}
+.resumo .rt{display:block;font-family:'Baloo 2','Inter',system-ui,sans-serif;font-weight:800;font-size:18px;color:var(--texto);margin-bottom:6px}
+.resumo ul{list-style:none;padding:0;margin:0}
+.resumo li{position:relative;padding-left:26px;margin:8px 0;font-size:16px;line-height:1.5}
+.resumo li::before{content:"";position:absolute;left:2px;top:8px;width:10px;height:10px;border-radius:5px;background:var(--verde)}
+.numero{display:flex;align-items:center;gap:20px;background:var(--carvao);border-radius:18px;padding:22px 26px;margin:28px 0}
+.numero .g{font-family:'Baloo 2','Inter',system-ui,sans-serif;font-weight:800;font-size:54px;line-height:1;color:var(--verde);white-space:nowrap}
+.numero p{margin:0;color:#fff;font-size:16.5px;line-height:1.5}
+.numero p small{display:block;font-size:13.5px;color:#B9C0CC;margin-top:4px}
+.frase{margin:36px 0;padding:6px 0 6px 22px;border-left:5px solid var(--verde);font-family:'Baloo 2','Inter',system-ui,sans-serif;font-weight:700;font-size:25px;line-height:1.3;color:var(--texto)}
+.conversa{margin:22px 0 26px;background:#fff;border:1px solid var(--linha);border-radius:18px;padding:18px 18px 14px}
+.conversa .ct{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);margin-bottom:12px}
+.conversa .b{max-width:82%;padding:10px 14px;border-radius:14px;font-size:15.5px;line-height:1.45;margin:8px 0;color:var(--texto)}
+.conversa .cli{background:#F3EEE3;border-bottom-left-radius:4px}
+.conversa .emp{background:var(--tinta);margin-left:auto;border-bottom-right-radius:4px}
+.conversa .emp.bom{background:var(--verde)}
+.conversa .quem{display:block;font-size:11.5px;font-weight:700;color:var(--suave);margin-bottom:2px}
+.conversa .emp.bom .quem{color:#0B4A35}
+.conversa .obs{font-size:13.5px;color:var(--suave);margin:10px 0 0}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0 26px}
+.par .conversa{margin:0}
+.passos{list-style:none;padding:0;margin:18px 0;counter-reset:p}
+.passos li{counter-increment:p;position:relative;background:#fff;border:1px solid var(--linha);border-radius:14px;padding:14px 16px 14px 62px;margin:10px 0}
+.passos li::before{content:counter(p);position:absolute;left:14px;top:14px;width:34px;height:34px;border-radius:17px;background:var(--verde);color:#1F2430;font-family:'Baloo 2','Inter',system-ui,sans-serif;font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center}
+.fig{margin:30px 0}
+.fig img{display:block;width:100%;height:auto;border-radius:16px}
+.fig figcaption{font-size:13.5px;color:var(--suave);margin-top:8px;text-align:center}
+@media (max-width:760px){.par{grid-template-columns:1fr}.numero{flex-direction:column;align-items:flex-start;gap:8px}.numero .g{font-size:44px}.frase{font-size:21px}}
