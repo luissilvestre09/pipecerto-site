@@ -1,0 +1,42 @@
+# Mantém o projeto Supabase da PipeCerto ativo no plano gratuito.
+# O Supabase pausa projetos gratuitos sem uso por 7 dias; esta tarefa faz
+# uma leitura simples no banco uma vez por dia.
+# Os valores ficam nos Secrets do repositório (Settings > Secrets and variables > Actions):
+#   SUPABASE_URL   endereço do projeto (https://xxxx.supabase.co)
+#   SUPABASE_KEY   chave pública (publishable ou anon), nunca a service_role
+#   SUPABASE_TABLE nome de uma tabela do schema public
+name: Supabase - manter ativo
+
+on:
+  schedule:
+    - cron: "17 11 * * *"   # todo dia, 08h17 em Brasília
+  workflow_dispatch:         # botão "Run workflow" para testar na hora
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Consulta simples no banco
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+          SUPABASE_TABLE: ${{ secrets.SUPABASE_TABLE }}
+        run: |
+          set -eu
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_KEY" ] || [ -z "$SUPABASE_TABLE" ]; then
+            echo "Faltam os Secrets SUPABASE_URL, SUPABASE_KEY ou SUPABASE_TABLE." >&2
+            exit 1
+          fi
+          code=$(curl -sS -o /dev/null -w '%{http_code}' \
+            -H "apikey: $SUPABASE_KEY" \
+            -H "Authorization: Bearer $SUPABASE_KEY" \
+            "$SUPABASE_URL/rest/v1/$SUPABASE_TABLE?select=*&limit=1")
+          echo "Resposta do Supabase: $code"
+          case "$code" in
+            2*) echo "Banco respondeu. Projeto ativo." ;;
+            *) echo "O Supabase não respondeu como esperado. Conferir se o projeto está pausado e se os Secrets estão certos." >&2; exit 1 ;;
+          esac
