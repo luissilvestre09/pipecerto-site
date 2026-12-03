@@ -4,7 +4,7 @@
 # Os valores ficam nos Secrets do repositório (Settings > Secrets and variables > Actions):
 #   SUPABASE_URL   endereço do projeto (https://xxxx.supabase.co)
 #   SUPABASE_KEY   chave pública (publishable ou anon), nunca a service_role
-#   SUPABASE_TABLE nome de uma tabela do schema public
+# Lê 1 linha da tabela public.keepalive, criada só para isso (sem dados de cliente).
 name: Supabase - manter ativo
 
 on:
@@ -24,17 +24,16 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
-          SUPABASE_TABLE: ${{ secrets.SUPABASE_TABLE }}
         run: |
           set -eu
-          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_KEY" ] || [ -z "$SUPABASE_TABLE" ]; then
-            echo "Faltam os Secrets SUPABASE_URL, SUPABASE_KEY ou SUPABASE_TABLE." >&2
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_KEY" ]; then
+            echo "Faltam os Secrets SUPABASE_URL ou SUPABASE_KEY." >&2
             exit 1
           fi
           code=$(curl -sS -o /dev/null -w '%{http_code}' \
             -H "apikey: $SUPABASE_KEY" \
             -H "Authorization: Bearer $SUPABASE_KEY" \
-            "$SUPABASE_URL/rest/v1/$SUPABASE_TABLE?select=*&limit=1")
+            "$SUPABASE_URL/rest/v1/keepalive?select=id&limit=1")
           echo "Resposta do Supabase: $code"
           case "$code" in
             2*) echo "Banco respondeu. Projeto ativo." ;;
