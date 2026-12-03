@@ -30,11 +30,18 @@ jobs:
             echo "Faltam os Secrets SUPABASE_URL ou SUPABASE_KEY." >&2
             exit 1
           fi
-          code=$(curl -sS -o /dev/null -w '%{http_code}' \
+          # Chave publishable (sb_publishable_...) vai só no cabeçalho apikey.
+          # Chave anon antiga (JWT) aceita também o Authorization.
+          case "$SUPABASE_KEY" in
+            sb_publishable_*) auth="" ;;
+            *) auth="Authorization: Bearer $SUPABASE_KEY" ;;
+          esac
+          code=$(curl -sS -o resposta.txt -w '%{http_code}' \
             -H "apikey: $SUPABASE_KEY" \
-            -H "Authorization: Bearer $SUPABASE_KEY" \
+            ${auth:+-H "$auth"} \
             "$SUPABASE_URL/rest/v1/keepalive?select=id&limit=1")
           echo "Resposta do Supabase: $code"
+          head -c 300 resposta.txt; echo
           case "$code" in
             2*) echo "Banco respondeu. Projeto ativo." ;;
             *) echo "O Supabase não respondeu como esperado. Conferir se o projeto está pausado e se os Secrets estão certos." >&2; exit 1 ;;
