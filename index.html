@@ -190,11 +190,15 @@ html{scroll-behavior:smooth}
 .pq-2col{grid-template-columns:1fr 1fr}
 .pq-div{border-left:1px solid #343B4D;padding-left:48px}
 @media (max-width:900px){.pq-seg{grid-template-columns:1fr;padding:28px 24px !important}.pq-2col{grid-template-columns:1fr}.pq-div{border-left:0;padding-left:0;border-top:1px solid #343B4D;padding-top:28px}}
-.hv-box{position:relative;border-radius:28px;overflow:hidden;background:#EAF6EF url(/video/capa-computador.jpg) center/cover no-repeat;aspect-ratio:16/9;box-shadow:0 18px 50px rgba(31,36,48,.12)}
-.hv{display:block;width:100%;height:100%;object-fit:cover}
-.hv-btn{position:absolute;right:14px;top:14px;background:rgba(31,36,48,.78);color:#FFF8EC;border:0;border-radius:999px;padding:8px 14px;font:600 13px Inter,sans-serif;cursor:pointer}
-.hv-btn:focus-visible{outline:3px solid #1FC28A;outline-offset:2px}
-@media (max-width:699px){.hv-box{aspect-ratio:9/16;max-width:420px;margin:0 auto;background-image:url(/video/capa-celular.jpg)}}
+.hv-box{position:relative;border-radius:24px;overflow:hidden;background:#EAF6EF url(/video/capa-computador.jpg) center/cover no-repeat;aspect-ratio:16/9;box-shadow:0 18px 50px rgba(31,36,48,.14)}
+.hv{display:block;width:100%;height:100%;object-fit:contain;background:transparent}
+.hv-play{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;gap:10px;padding-bottom:7%;border:0;background:linear-gradient(to bottom,rgba(31,36,48,0) 55%,rgba(31,36,48,.22));cursor:pointer;font:700 16px Inter,sans-serif;color:#FFF8EC}
+.hv-play>span:last-child{background:#1F2430;border-radius:999px;padding:12px 20px 12px 16px;display:flex;align-items:center;gap:10px}
+.hv-play>span:last-child::before{content:"";width:0;height:0;border-left:12px solid #1FC28A;border-top:8px solid transparent;border-bottom:8px solid transparent}
+.hv-play:hover>span:last-child{background:#0B8A5E}
+.hv-play:focus-visible{outline:3px solid #1FC28A;outline-offset:-3px}
+.hv-box.tocando .hv-play{display:none}
+@media (max-width:699px){.hv-col{max-width:360px !important;margin:0 auto}.hv-box{aspect-ratio:9/16;background-image:url(/video/capa-celular.jpg)}}
 .topo{position:sticky;top:0;z-index:50}
 section[id]{scroll-margin-top:84px}
 .fab-diag{position:fixed;right:20px;bottom:20px;z-index:90;display:flex;align-items:center;gap:9px;background:#1FC28A;color:#1F2430;font-family:Inter,sans-serif;font-weight:700;font-size:15px;text-decoration:none;border-radius:999px;padding:13px 20px;box-shadow:0 6px 24px rgba(31,36,48,.28)}
@@ -260,12 +264,14 @@ section[id]{scroll-margin-top:84px}
 </div>
 </div>
 
-<div class="hv-box" style="flex: 1 1 100%; min-width: 0">
-<video class="hv" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo de 33 segundos, sem som: como a PipeCerto testa o atendimento, organiza o processo e acompanha o vendedor">
+<div class="hv-col" style="flex: 1 1 480px; min-width: 0; max-width: 600px">
+<div class="hv-box">
+<video class="hv" playsinline preload="none" aria-label="Vídeo de 33 segundos: como a PipeCerto testa o atendimento, organiza o processo e acompanha o vendedor">
 <source src="/video/pipecerto-computador.mp4" type="video/mp4" media="(min-width: 700px)">
 <source src="/video/pipecerto-celular.mp4" type="video/mp4">
 </video>
-<button type="button" class="hv-btn" aria-label="Pausar o vídeo">Pausar</button>
+<button type="button" class="hv-play" aria-label="Assistir ao vídeo de 33 segundos, com som"><span>Assistir em 33 segundos</span></button>
+</div>
 </div>
 </section>
 
@@ -511,10 +517,10 @@ section[id]{scroll-margin-top:84px}
 <a class="fab-diag" href="https://diagnostico.pipecerto.com.br" aria-label="Pedir diagnóstico gratuito"><svg width="18" height="18" viewBox="0 0 64 64" aria-hidden="true"><polyline points="16 33 27 44 48 19" fill="none" stroke="#1F2430" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>Pedir diagnóstico</a>
 <script>(function(){var m=document.querySelector(".mnav");if(!m)return;m.addEventListener("click",function(e){if(e.target.closest("a"))m.removeAttribute("open")});document.addEventListener("click",function(e){if(m.open&&!m.contains(e.target))m.removeAttribute("open")})})();</script>
 <script>
-(function(){var v=document.querySelector('.hv'),b=document.querySelector('.hv-btn');if(!v||!b)return;
-function set(p){if(p){v.pause();b.textContent='Assistir';b.setAttribute('aria-label','Reproduzir o vídeo')}else{v.play();b.textContent='Pausar';b.setAttribute('aria-label','Pausar o vídeo')}}
-if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');set(true)}
-b.addEventListener('click',function(){set(!v.paused)});})();
+(function(){var v=document.querySelector('.hv'),b=document.querySelector('.hv-play'),box=document.querySelector('.hv-box');if(!v||!b)return;
+b.addEventListener('click',function(){box.classList.add('tocando');v.controls=true;v.muted=false;v.play();
+if(window.gtag)gtag('event','video_play',{video_title:'PipeCerto 33s'});});
+v.addEventListener('ended',function(){v.controls=false;box.classList.remove('tocando');v.load();});})();
 </script>
 </body>
 </html>
